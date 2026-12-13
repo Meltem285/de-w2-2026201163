@@ -1,0 +1,9 @@
+addım,əvvəl_sətir,sonra_sətir,təsir_edən_sətir,səbəb
+Müştəri dublikatlarının silinməsi,2188,2163,25,Unikallıq: customer_id üzrə təkrarlanan sətirlər
+Şəhər adlarının NFC və variant normalizasiyası,2163,2163,0,Ardıcıllıq və düzgünlük: Bakı/BAKU/baki və digər variantlar
+Müştəri boş e-poçtlarının yoxlanması,2163,2163,0,Tamlıq: customers.email sütununda boş dəyərlər
+Sifariş dublikatlarının silinməsi,61519,61163,356,Unikallıq: tamamən təkrarlanan sifariş sətrləri
+"Mənfi, sıfır və N/A məbləğlərin silinməsi",61163,60665,498,Dəqiqlik və tamlıq: 498 etibarsız/boş məbləğ
+Tarix formatı və 2026 aralığının yoxlanması,60665,60547,118,Vaxtında olma və düzgünlük: 118 etibarsız/təlimat xarici tarix
+Status dəyərlərinin normalizasiyası,60547,60547,0,Düzgünlük və ardıcıllıq: status sənədinin yoxlanması; 0 etibarsız status
+Ekstrem məbləğ outlier-lərinin silinməsi,60547,59215,1332,Dəqiqlik: Q3+3 IQR həddi (170.15) üzrə 1332 outlier
