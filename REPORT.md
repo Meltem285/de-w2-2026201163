@@ -29,11 +29,11 @@
 - Qərar: bu dəyərlər normal sifariş gəlirinin hesablanmasına xəsarət yetirirdi və generator tərəfindən yaradılmış ekstrem seçiminə məxsusluq göstərirdi.
 
 ## Pandas və Polars
-- pandas 3 ölçmə orta icra müddəti: 0.047295 saniyə
-- Polars lazy 3 ölçmə orta icra müddəti: 0.027609 saniyə
+- pandas 3 ölçmə orta icra müddəti: 0.049173 saniyə
+- Polars lazy 3 ölçmə orta icra müddəti: 0.027643 saniyə
 - Panda gəlir cəmi: 1211422.75
-- Polars gəlir cəmi: 1226429.21
-- Eyni nəticə: xeyr
+- Polars gəlir cəmi: 1211422.75
+- Eyni nəticə: bəli
 
 ## Polars planı
 ```text
@@ -45,11 +45,11 @@ SORT BY [col("city"), col("month")]
        WITH_COLUMNS:
        [col("order_date").dt.to_string().alias("month")] 
         simple π 3/3 ["order_date", "amount", "city"]
-          LEFT JOIN:
+          INNER JOIN:
           BUILD SIDE: PreferRight
           LEFT PLAN ON: [col("customer_id")]
             simple π 3/3 ["order_date", "amount", ... 1 other column]
-              FILTER (((((col("status").is_in([["completed", "cancelled", "new"]]) & (col("amount") > 0.0)) & (col("amount") <= 170.13)) & (col("order_date") >= 2026-01-01)) & (col("order_date") < 2027-01-01)) & (col("status") == "completed")).alias("amount")
+              FILTER (((((col("status").is_in([["completed", "cancelled", "new"]]) & (col("amount") > 0.0)) & (col("amount") <= 170.145)) & (col("order_date") >= 2026-01-01)) & (col("order_date") < 2027-01-01)) & (col("status") == "completed")).alias("amount")
               FROM
                 simple π 4/4 ["order_date", "amount", ... 2 other columns]
                    WITH_COLUMNS:
@@ -58,11 +58,13 @@ SORT BY [col("city"), col("month")]
                       UNIQUE[maintain_order: false, keep_strategy: Any] BY None
                         DF ["order_id", "customer_id", "order_date", "status", ...]; PROJECT */5 COLUMNS
           RIGHT PLAN ON: [col("customer_id")]
-            simple π 2/2 ["city", "customer_id"]
-               WITH_COLUMNS:
-               [col("city").str.strip_chars([null]).str.to_lowercase().replace([["baki", "baku", … "lankaran"], ["Bakı", "Bakı", … "Lənkəran"]])] 
-                DF ["customer_id", "city", "email", "phone"]; PROJECT["customer_id", "city"] 2/4 COLUMNS
-          END LEFT JOIN
+            FILTER col("city").is_not_null()
+            FROM
+              simple π 2/2 ["city", "customer_id"]
+                 WITH_COLUMNS:
+                 [col("city").str.strip_chars([null]).str.to_lowercase().replace([["baki", "baku", … "lankaran"], ["Bakı", "Bakı", … "Lənkəran"]])] 
+                  DF ["customer_id", "city", "email", "phone"]; PROJECT["customer_id", "city"] 2/4 COLUMNS
+          END INNER JOIN
 ```
 
 ## Maraqlı alətlərdən öyrəndiklərimiz

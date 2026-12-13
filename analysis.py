@@ -18,6 +18,8 @@ def normalize_city(value):
     text = unicodedata.normalize("NFC", str(value).strip()).casefold()
     mapping = {
         "baki": "Bakı",
+        "baku": "Bakı",
+        "bakı": "Bakı",
         "bakü": "Bakı",
         "ganja": "Gəncə",
         "gence": "Gəncə",
@@ -206,6 +208,7 @@ polars_customers = polars_customers.with_columns(
         {
             "baki": "Bakı",
             "baku": "Bakı",
+            "bakı": "Bakı",
             "ganja": "Gəncə",
             "gence": "Gəncə",
             "gəncə": "Gəncə",
@@ -236,15 +239,12 @@ polars_clean = (
 )
 
 polars_materialized = polars_clean.collect()
-amount_values = polars_materialized.select("amount").drop_nulls().to_series()
-q1_polars = amount_values.quantile(0.25)
-q3_polars = amount_values.quantile(0.75)
-iqr_polars = q3_polars - q1_polars
-upper_polars = q3_polars + 3 * iqr_polars
+upper_polars = float(upper)
 
 polars_pivot = (
     polars_clean
     .filter(pl.col("status").eq("completed"))
+    .filter(pl.col("city").is_not_null())
     .filter(pl.col("amount") <= upper_polars)
     .with_columns(pl.col("order_date").dt.strftime("%Y-%m").alias("month"))
     .group_by(["city", "month"])
