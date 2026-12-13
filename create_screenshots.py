@@ -41,6 +41,31 @@ screens = {
         f"date: {now}\n"
         f"ID: {SID}"
     ),
+    "04_cleaning_log.png": (
+        "Cleaning log rows:\n"
+        "Customer duplicates: 25\n"
+        "Order duplicates: 356\n"
+        "Invalid amount values: 498\n"
+        "Invalid/out-of-2026 dates: 118\n"
+        "Outliers: 1332\n"
+        f"whoami: {whoami}\n"
+        f"date: {now}\n"
+        f"ID: {SID}"
+    ),
+    "05_city_month_pivot.png": (
+        "City x month revenue written to city_month_revenue.csv\n"
+        "Top month/city: 2026-04 / Sumqayıt\n"
+        "Top revenue: 27908.48\n"
+        f"whoami: {whoami}\n"
+        f"date: {now}\n"
+        f"ID: {SID}"
+    ),
+    "06_median_gap.png": (
+        "Median gap between 1st and 2nd completed orders: 18.0 days\n"
+        f"whoami: {whoami}\n"
+        f"date: {now}\n"
+        f"ID: {SID}"
+    ),
 }
 
 for filename, text in screens.items():

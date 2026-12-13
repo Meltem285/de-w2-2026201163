@@ -29,8 +29,8 @@
 - Qərar: bu dəyərlər normal sifariş gəlirinin hesablanmasına xəsarət yetirirdi və generator tərəfindən yaradılmış ekstrem seçiminə məxsusluq göstərirdi.
 
 ## Pandas və Polars
-- pandas 3 ölçmə orta icra müddəti: 0.049173 saniyə
-- Polars lazy 3 ölçmə orta icra müddəti: 0.027643 saniyə
+- pandas 3 ölçmə orta icra müddəti: 0.044913 saniyə
+- Polars lazy 3 ölçmə orta icra müddəti: 0.028917 saniyə
 - Panda gəlir cəmi: 1211422.75
 - Polars gəlir cəmi: 1211422.75
 - Eyni nəticə: bəli
